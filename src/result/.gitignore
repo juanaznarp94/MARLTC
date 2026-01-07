@@ -1,0 +1,10 @@
+*.csv
+*.ini
+*.csv
+*.sca
+*.vec
+*.vic
+*.txt
+
+!model_verification_full.csv
+!model_verification_simple.csv

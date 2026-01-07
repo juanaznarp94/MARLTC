@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+	<supplyVoltage value="3.3"/>
+	<receiverReceivingSupplyCurrent value="0"/>
+	<receiverBusySupplyCurrent value="0"/>
+	<idleSupplyCurrent value="0"/>
+	<txSupplyCurrents>
+		<txSupplyCurrent txPower="2" supplyCurrent="26.34"/>
+		<txSupplyCurrent txPower="3" supplyCurrent="28.00"/>
+		<txSupplyCurrent txPower="4" supplyCurrent="29.65"/>
+		<txSupplyCurrent txPower="5" supplyCurrent="31.84"/>
+		<txSupplyCurrent txPower="6" supplyCurrent="34.03"/>
+		<txSupplyCurrent txPower="7" supplyCurrent="35.66"/>
+		<txSupplyCurrent txPower="8" supplyCurrent="37.28"/>
+		<txSupplyCurrent txPower="9" supplyCurrent="40.91"/>
+		<txSupplyCurrent txPower="10" supplyCurrent="44.53"/>
+		<txSupplyCurrent txPower="11" supplyCurrent="48.18"/>
+		<txSupplyCurrent txPower="12" supplyCurrent="52.33"/>
+		<txSupplyCurrent txPower="13" supplyCurrent="57.07"/>
+		<txSupplyCurrent txPower="14" supplyCurrent="62.46"/>
+		<txSupplyCurrent txPower="15" supplyCurrent="67.82"/>
+		<txSupplyCurrent txPower="16" supplyCurrent="74.80"/>
+	</txSupplyCurrents>
+</root>
