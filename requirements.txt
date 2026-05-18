@@ -4,10 +4,12 @@ lz4==4.3.3
 numpy==1.26.4
 pandas==2.0.3
 pytest==8.2.1
-ray==2.30.0
+ray==2.23.0
 scipy==1.13.0
 scikit-learn==1.4.2
 tensorboard==2.15.2
 tensorboardx==2.6.2.2
 torch==2.3.0
 tqdm==4.66.4
+packaging==21
+cloudpickle==2.2.1

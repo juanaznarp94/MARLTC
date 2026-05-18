@@ -142,6 +142,8 @@ class LoraModel:
         tp: np.ndarray,
         sf: np.ndarray,
         seed: int = 42,
+        packet_interval: int = 1000,
+        traffic_model: str = "poisson",
     ):
         self._num_end_devices = num_end_devices
         self._num_gateways = num_gateways
@@ -149,6 +151,8 @@ class LoraModel:
         self._sf = sf
         self._pos_end_device = pos_end_device
         self._pos_gateway = pos_gateway
+        self._packet_interval = packet_interval
+        self._traffic_model = traffic_model
 
         self.rng = np.random.default_rng(seed)
 
@@ -423,9 +427,30 @@ class LoraModel:
 
         # probability of an end device j (dim 1) transmitting at the same time as end device i (dim 0)
         # see formula (4)
-        p_interference_transmission = 1 - np.exp(
-            (-1) * (1 / self.PACKET_INTERVAL) * interference_interval
-        )
+        # p_interference_transmission = 1 - np.exp(
+        #    (-1) * (1 / self.PACKET_INTERVAL) * interference_interval
+        # )
+        ##################################
+
+        lambda_rate = 1 / self._packet_interval
+
+        if self._traffic_model == "poisson":
+            p_interference_transmission = 1 - np.exp(-lambda_rate * interference_interval)
+
+        elif self._traffic_model == "periodic":
+            # periodic arrivals: overlap probability ≈ λΔT
+            p_interference_transmission = np.minimum(lambda_rate * interference_interval, 1.0)
+
+        elif self._traffic_model == "bursty":
+            # dynamic burst factor between 1 and 10
+            burst_factor = self.rng.uniform(1.0, 10.0)
+            effective_lambda = lambda_rate * burst_factor
+            p_interference_transmission = 1 - np.exp(-effective_lambda * interference_interval)
+
+        else:
+            raise ValueError("Unknown traffic model")
+
+        ########################
 
         # probability of a simultaneous transmission from an end device j (dim 1) to gateway k (dim 2)
         # being strong enough to interfere with a transmission from end device i (dim 0) to gateway k (dim 2)
